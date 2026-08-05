@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AAHA Solutions AI Assistant, grounded in the verified company profile and powered locally by Ollama.">
+    <meta name="theme-color" content="#08140f">
+    <title>AAHA Solutions AI Assistant</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2382c341'/%3E%3Cpath d='M17 45 29 17h6l12 28h-8l-2-6H27l-2 6h-8Zm13-13h5l-2.5-7L30 32Z' fill='white'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css?v=1.1.0">
+    <script src="script.js?v=1.1.0" defer></script>
+</head>
+<body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <header class="topbar">
+        <a class="brand" href="https://www.aahasolutions.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit AAHA Solutions">
+            <img src="assets/logo.svg" alt="AAHA Solutions">
+        </a>
+        <div class="system-state" id="system-state" role="status" aria-live="polite">
+            <span class="system-dot checking" id="system-dot" aria-hidden="true"></span>
+            <span id="system-label">Checking local AI</span>
+        </div>
+    </header>
+
+    <main class="app-shell">
+        <section class="intro-panel" aria-labelledby="intro-title">
+            <div class="eyebrow">
+                <span class="eyebrow-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                        <path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"></path>
+                    </svg>
+                </span>
+                Local AI · Verified company knowledge
+            </div>
+
+            <h1 id="intro-title">Answers grounded in <span>AAHA Solutions.</span></h1>
+            <p class="intro-copy">
+                Explore services, technologies, industries, locations, and company details through an assistant that retrieves evidence before it answers.
+            </p>
+
+            <div class="proof-grid" aria-label="AAHA Solutions highlights">
+                <article class="proof-card">
+                    <strong>2009</strong>
+                    <span>Established</span>
+                </article>
+                <article class="proof-card">
+                    <strong>20+</strong>
+                    <span>Industry expertise</span>
+                </article>
+                <article class="proof-card">
+                    <strong>50+</strong>
+                    <span>Technology skills</span>
+                </article>
+            </div>
+
+            <div class="capability-card">
+                <div class="capability-heading">
+                    <span>What you can ask</span>
+                    <span class="grounded-badge">
+                        <svg viewBox="0 0 20 20" aria-hidden="true">
+                            <path d="m6.8 10.2 2 2 4.5-4.7"></path>
+                        </svg>
+                        Grounded
+                    </span>
+                </div>
+                <div class="capability-list">
+                    <span>Custom software</span>
+                    <span>Cloud &amp; DevOps</span>
+                    <span>Mobile &amp; web apps</span>
+                    <span>AI &amp; RAG chatbots</span>
+                    <span>Industries served</span>
+                    <span>Global locations</span>
+                </div>
+            </div>
+
+            <div class="direct-contact">
+                <span>Prefer a conversation with the team?</span>
+                <a href="mailto:info@aahasolutions.com">info@aahasolutions.com</a>
+            </div>
+        </section>
+
+        <section class="chat-card" aria-label="AAHA Solutions assistant chat">
+            <header class="chat-header">
+                <div class="assistant-identity">
+                    <div class="assistant-mark" title="AAHA AI Assistant" aria-label="AAHA AI Assistant">
+                        <img src="assets/ai-chat-icon.svg" alt="AAHA AI Assistant Logo">
+                    </div>
+                    <div>
+                        <h2>AAHA AI Assistant</h2>
+                        <div class="header-status" id="header-status">
+                            <span class="status-indicator-dot ready" id="header-status-dot" aria-hidden="true"></span>
+                            <span id="header-status-text">Online</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-header-actions">
+                    <button class="close-chat-button" id="close-chat-button" type="button" title="Close chat window" aria-label="Close chat window">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M18 6L6 18M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="trust-strip">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M10 2.7 16 5v4.5c0 3.8-2.4 6.4-6 7.8-3.6-1.4-6-4-6-7.8V5l6-2.3Z"></path>
+                    <path d="m7.2 10 1.8 1.8 3.8-4"></path>
+                </svg>
+                Responses are retrieved from AAHA’s verified company profile.
+            </div>
+
+            <div class="message-list" id="message-list" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+            <div class="suggestions" id="suggestions" aria-label="Suggested questions">
+                <button type="button" data-question="What services does AAHA Solutions offer?">💡 Services offered</button>
+                <button type="button" data-question="Who founded AAHA Solutions and when?">👤 Founder &amp; history</button>
+                <button type="button" data-question="Which technologies does AAHA Solutions work with?">💻 Technology stack</button>
+                <button type="button" data-question="Where are AAHA Solutions offices located?">📍 Office locations</button>
+                <button type="button" data-question="How can I contact AAHA Solutions?">📧 Contact details</button>
+                <button type="button" data-question="Which industries does AAHA Solutions serve?">🏢 Industries served</button>
+            </div>
+
+            <form class="composer" id="chat-form">
+                <label class="sr-only" for="chat-input">Ask AAHA Solutions a question</label>
+                <div class="file-preview-strip is-hidden" id="file-preview-strip">
+                    <span class="file-chip">
+                        <svg class="file-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                        <span class="file-name" id="attached-file-name"></span>
+                        <button type="button" class="remove-file-button" id="remove-file-button" aria-label="Remove attached file">✕</button>
+                    </span>
+                </div>
+                <div class="composer-box">
+                    <button class="attach-button" id="attach-button" type="button" aria-label="Attach document" title="Attach document">
+                        <svg class="paperclip-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                        </svg>
+                    </button>
+                    <input type="file" id="file-input" class="sr-only" accept=".txt,.pdf,.doc,.docx,.md,.csv,.json">
+                    <textarea
+                        id="chat-input"
+                        name="message"
+                        rows="1"
+                        maxlength="2000"
+                        placeholder="Ask about AAHA Solutions…"
+                        autocomplete="off"
+                    ></textarea>
+                    <button class="send-button" id="send-button" type="submit" aria-label="Send message">
+                        <svg class="send-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m4 4 17 8-17 8 3-8-3-8Z"></path>
+                            <path d="M7 12h14"></path>
+                        </svg>
+                        <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="7" y="7" width="10" height="10" rx="1"></rect>
+                        </svg>
+                    </button>
+                </div>
+                <div class="composer-meta">
+                    <span>Enter to send · Shift + Enter for a new line</span>
+                    <span id="character-count">0 / 2000</span>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>© <span id="copyright-year">2026</span> AAHA Solutions</span>
+        <span class="footer-separator" aria-hidden="true"></span>
+        <span>Local, retrieval-grounded assistant</span>
+    </footer>
+
+    <button class="chatbot-launcher" id="chatbot-launcher" type="button" aria-label="Open AAHA AI Assistant chat" title="Open AAHA AI Assistant chat">
+        <span class="launcher-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false" fill="none">
+                <defs>
+                    <linearGradient id="launcherBubbleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff" />
+                        <stop offset="100%" stop-color="#eef6ea" />
+                    </linearGradient>
+                </defs>
+                <path d="M19 4H5c-1.65 0-3 1.35-3 3v7c0 1.65 1.35 3 3 3h3.5v3.25c0 .45.54.67.85.35L12.5 17H19c1.65 0 3-1.35 3-3V7c0-1.65-1.35-3-3-3z" fill="url(#launcherBubbleGrad)" />
+            </svg>
+        </span>
+        <span class="launcher-pulse" aria-hidden="true"></span>
+    </button>
+
+    <noscript>
+        <div class="noscript-message">JavaScript is required to use the AAHA AI Assistant.</div>
+    </noscript>
+</body>
+</html>

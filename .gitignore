@@ -1,0 +1,11 @@
+.env
+.DS_Store
+Thumbs.db
+*.log
+*.sql.gz
+*.bak
+/backups/
+/scratch/
+/tmp/
+/.idea/
+/.vscode/

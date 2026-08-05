@@ -1,0 +1,23 @@
+; Merge these values into the PHP-FPM production php.ini.
+expose_php = Off
+display_errors = Off
+display_startup_errors = Off
+log_errors = On
+html_errors = Off
+zend.exception_ignore_args = On
+
+memory_limit = 256M
+max_execution_time = 210
+max_input_time = 30
+post_max_size = 64K
+upload_max_filesize = 64K
+file_uploads = Off
+default_socket_timeout = 180
+cgi.fix_pathinfo = 0
+
+opcache.enable = 1
+opcache.enable_cli = 0
+opcache.memory_consumption = 128
+opcache.interned_strings_buffer = 16
+opcache.max_accelerated_files = 10000
+opcache.validate_timestamps = 0

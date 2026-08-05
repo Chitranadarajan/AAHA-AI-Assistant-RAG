@@ -1,0 +1,2 @@
+# Run as the web application user. Adjust the PHP binary and project path.
+17 2 * * * cd /var/www/aaha-assistant && /usr/bin/php scripts/cleanup.php >> /var/log/aaha-assistant-cleanup.log 2>&1

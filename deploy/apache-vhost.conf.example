@@ -1,0 +1,31 @@
+<VirtualHost *:80>
+    ServerName assistant.example.com
+    Redirect permanent / https://assistant.example.com/
+</VirtualHost>
+
+<IfModule mod_ssl.c>
+<VirtualHost *:443>
+    ServerName assistant.example.com
+    DocumentRoot /var/www/aaha-assistant
+
+    SSLEngine on
+    SSLCertificateFile /etc/letsencrypt/live/assistant.example.com/fullchain.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/assistant.example.com/privkey.pem
+
+    <Directory /var/www/aaha-assistant>
+        Options -Indexes
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    <FilesMatch "\.php$">
+        SetHandler "proxy:unix:/run/php/php8.3-fpm.sock|fcgi://localhost/"
+    </FilesMatch>
+
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    Header always unset X-Powered-By
+
+    ErrorLog ${APACHE_LOG_DIR}/aaha-assistant-error.log
+    CustomLog ${APACHE_LOG_DIR}/aaha-assistant-access.log combined
+</VirtualHost>
+</IfModule>

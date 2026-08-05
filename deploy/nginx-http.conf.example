@@ -1,0 +1,2 @@
+# Add this directive inside the nginx http { } block, then load the site file.
+limit_req_zone $binary_remote_addr zone=aaha_api:10m rate=30r/m;
