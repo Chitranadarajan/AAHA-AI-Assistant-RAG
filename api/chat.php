@@ -114,11 +114,12 @@ try {
     }
 
     $normalizedAnswer = mb_strtolower($answer);
-    $isFallback = str_contains($normalizedAnswer, "i'm sorry, but i can only assist with questions related to aaha solutions");
-    $grounded = $chunks !== []
-        && !$isFallback
-        && !str_contains($normalizedAnswer, "couldn't find that information")
-        && !str_contains($normalizedAnswer, 'could not find that information');
+    $isRefusal = str_contains($normalizedAnswer, "couldn't find verified information about your request")
+        || str_contains($normalizedAnswer, "i'm sorry, but i couldn't find")
+        || str_contains($normalizedAnswer, "couldn't find that information")
+        || str_contains($normalizedAnswer, 'could not find that information')
+        || str_contains($normalizedAnswer, "can only assist with questions related to this application");
+    $grounded = $chunks !== [] && !$isRefusal;
     $sources = $grounded ? RAGPipeline::publicSources($chunks) : [];
 
     $aiStatement = $pdo->prepare(

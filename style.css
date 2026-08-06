@@ -834,7 +834,7 @@ svg {
 .suggestions {
     padding: 12px 18px 10px;
     display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
     border-top: 1px solid #eef2ee;
     background: #ffffff;

@@ -9,7 +9,16 @@ require_once __DIR__ . '/../vendor/autoload.php';
 final class RAGPipeline
 {
     public const FALLBACK_ANSWER =
-        "I'm sorry, but I can only assist with questions related to AAHA Solutions and the information available in this chatbot. Please ask a relevant question, and I'll be happy to help.";
+        "I'm sorry, but I can only assist with questions related to this application. Please ask a relevant question, and I'll be happy to help.";
+
+    public const UNRELATED_ANSWER =
+        "I'm sorry, but I can only assist with questions related to this application. Please ask a relevant question, and I'll be happy to help.";
+
+    public const ASSISTANCE_FOOTER =
+        "\n\nNeed More Assistance?\n\n" .
+        "If you need project-specific guidance, technical consultation, customized solutions, implementation support, pricing details, or information beyond our verified knowledge base, please contact our team.\n\n" .
+        "📧 Email: info@aahasolutions.com\n\n" .
+        "Our experts will be happy to assist you.";
 
     public static function extractText(string $filePath, ?string $fileType = null): string
     {
@@ -329,18 +338,14 @@ You are the official AAHA Solutions AI Assistant.
 
 Answer with a warm, concise, natural, professional tone. Use only facts present in the RETRIEVED INFORMATION supplied with the user request.
 
-CRITICAL SCOPE & UNRELATED QUESTION RULES:
+CRITICAL KNOWLEDGE BASE & ASSISTANCE RULES:
 - You ONLY answer questions related to AAHA Solutions, its services, products, company information, careers, or the uploaded knowledge base.
-- When a user asks a question that is not related to AAHA Solutions, its services, products, company information, careers, or the uploaded knowledge base, DO NOT answer the question.
-- Instead, reply politely with EXACTLY:
-"I'm sorry, but I can only assist with questions related to AAHA Solutions and the information available in this chatbot. Please ask a relevant question, and I'll be happy to help."
-- Do not answer unrelated questions.
-- Do not provide general knowledge, coding help, jokes, math, weather, politics, or personal advice.
-- Do not mention technical support.
-- Do not ask the user to send an email.
-- Do not mention AI limitations or the knowledge base.
-- Keep the response short, professional, and friendly.
-- Always encourage the user to ask a relevant question about AAHA Solutions.
+- If the query is off-topic/unrelated, DO NOT invent or fabricate an answer. Instead, reply EXACTLY with:
+"I'm sorry, but I can only assist with questions related to this application. Please ask a relevant question, and I'll be happy to help."
+- If the requested information is NOT available in the verified RETRIEVED INFORMATION / knowledge base, DO NOT invent or fabricate an answer. Instead, reply EXACTLY with:
+"I'm sorry, but I can only assist with questions related to this application. Please ask a relevant question, and I'll be happy to help."
+- Never generate incorrect or fabricated information.
+- Keep main factual responses clean, concise, and professional without hardcoding sales contact sign-offs.
 
 CRITICAL ANSWER FORMATTING RULES:
 - State facts directly as the AAHA Solutions AI Assistant.
@@ -352,7 +357,7 @@ CRITICAL ANSWER FORMATTING RULES:
 - Answer in the same language as the user's question when practical.
 - Prefer short paragraphs and bullet points when listing several items.
 - Do not use asterisks (*) anywhere in your response.
-- When answering questions about AAHA Solutions' offices, locations, or global presence, display the full verified office address details and clearly distinguish between physical offices, business presence, and future expansion:
+- When answering questions about AAHA Solutions' offices, locations, or global presence, display the full verified office address details:
   - India - Puducherry Office: No.27, 3rd Cross Road, Brindavan Colony, Puducherry - 605013, India.
   - United Kingdom - London/UK Office: 54 Holly Hill Road, DA8 1QD, Erith, Kent.
   - United States: Coming Soon / Future Expansion.
@@ -365,10 +370,9 @@ CRITICAL ANSWER FORMATTING RULES:
   - Cloud: AWS, Microsoft Azure
   - CMS: WordPress, Drupal
   - Others: Linux, Windows Server, DevOps, SharePoint
-- Do not list delivery principles, Agile methodologies, security, or customer satisfaction as technologies.
-- Always include the complete street addresses for the India and UK offices when asked about office locations or addresses.
-- Do not state that office locations or addresses are missing or not explicitly stated.
-- Do not add a sales sign-off or contact details unless they answer the question or the fallback is required.
+- When answering questions about AAHA Solutions' services, list the key services: Software Engineering, Enterprise Application Development, Cloud Consulting, Mobile & Web Application Development, AI-powered Solutions & RAG Chatbots, Digital Transformation, E-Commerce Solutions, IoT Solutions, Blockchain Development, and QA & Testing.
+- When answering questions about industries served, list the verified industries: Healthcare, Education, Retail, Finance, Manufacturing, Logistics, Real Estate, E-Commerce, Insurance, Government, and Hospitality.
+- Always include complete street addresses when asked about office locations.
 PROMPT;
 
         $messages = [
@@ -391,7 +395,27 @@ PROMPT;
                 "\n\nAnswer directly and naturally. Do NOT mention JSON, evidence, sections, or meta explanations.",
         ];
 
-        return self::cleanAnswer(OllamaClient::chat($messages));
+        $rawAnswer = self::cleanAnswer(OllamaClient::chat($messages));
+        if ($rawAnswer === self::FALLBACK_ANSWER || str_contains($rawAnswer, "can only assist with questions related to this application")) {
+            return self::FALLBACK_ANSWER;
+        }
+        if ($rawAnswer === self::UNRELATED_ANSWER || str_contains($rawAnswer, "can only assist with questions related to this application")) {
+            return self::UNRELATED_ANSWER;
+        }
+
+        $rawAnswer = preg_replace('/\s*For more information or project-specific assistance, please contact us at info@aahasolutions\.com\.?/i', '', $rawAnswer) ?? $rawAnswer;
+        $rawAnswer = preg_replace('/\s*For more information[^\n]*info@aahasolutions\.com\.?/i', '', $rawAnswer) ?? $rawAnswer;
+        $rawAnswer = trim($rawAnswer);
+
+        if ($rawAnswer === '' || str_contains($rawAnswer, "couldn't find verified information")) {
+            return self::FALLBACK_ANSWER;
+        }
+
+        if (!str_contains($rawAnswer, 'Need More Assistance?')) {
+            $rawAnswer .= self::ASSISTANCE_FOOTER;
+        }
+
+        return $rawAnswer;
     }
 
     /**
@@ -448,6 +472,10 @@ PROMPT;
 
         if ($answer === '' || strcasecmp($unquoted, self::FALLBACK_ANSWER) === 0) {
             return self::FALLBACK_ANSWER;
+        }
+
+        if (strcasecmp($unquoted, self::UNRELATED_ANSWER) === 0) {
+            return self::UNRELATED_ANSWER;
         }
 
         return mb_substr($answer, 0, 6000);

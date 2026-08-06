@@ -115,10 +115,9 @@
             <div class="message-list" id="message-list" role="log" aria-live="polite" aria-relevant="additions"></div>
 
             <div class="suggestions" id="suggestions" aria-label="Suggested questions">
-                <button type="button" data-question="What services does AAHA Solutions offer?">💼 Services Offered</button>
-                <button type="button" data-question="How can I contact AAHA Solutions?">📞 Contact Us</button>
-                <button type="button" data-question="Where are AAHA Solutions offices located?">📍 Office Locations</button>
-                <button type="button" data-question="Who founded AAHA Solutions and when?">👤 About Us (Founder &amp; Company)</button>
+                <button type="button" data-question="What services does AAHA Solutions provide?">💼 Services</button>
+                <button type="button" data-question="What technologies and platforms does AAHA Solutions work with?">💻 Technologies</button>
+                <button type="button" data-question="Which industries does AAHA Solutions serve?">🏭 Industries</button>
             </div>
 
             <form class="composer" id="chat-form">
@@ -147,6 +146,10 @@
                         maxlength="2000"
                         placeholder="Ask about AAHA Solutions…"
                         autocomplete="off"
+                        spellcheck="false"
+                        data-gramm="false"
+                        data-gramm_editor="false"
+                        data-enable-grammarly="false"
                     ></textarea>
                     <button class="send-button" id="send-button" type="submit" aria-label="Send message">
                         <svg class="send-icon" viewBox="0 0 24 24" aria-hidden="true">
