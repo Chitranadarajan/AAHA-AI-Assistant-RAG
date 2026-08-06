@@ -114,7 +114,9 @@ try {
     }
 
     $normalizedAnswer = mb_strtolower($answer);
+    $isFallback = str_contains($normalizedAnswer, "i'm sorry, but i can only assist with questions related to aaha solutions");
     $grounded = $chunks !== []
+        && !$isFallback
         && !str_contains($normalizedAnswer, "couldn't find that information")
         && !str_contains($normalizedAnswer, 'could not find that information');
     $sources = $grounded ? RAGPipeline::publicSources($chunks) : [];
